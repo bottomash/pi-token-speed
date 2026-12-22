@@ -1,0 +1,13 @@
+# pi-token-speed 技术说明
+
+- 语言/栈：TypeScript（Pi Coding Agent 扩展 API），零运行时依赖，无构建步骤。
+- 包结构：
+  - `index.ts`：唯一扩展入口，注册 `message_start` / `message_update` / `message_end` 事件并写入状态栏 `token-speed`。
+  - `package.json`：`pi.extensions` 指向 `./index.ts`，`files` 只需包含 `index.ts`、`README.md`、`LICENSE`。
+- 安装/发布：通过 `pi install git:...` 或本地路径安装；`package.json` 声明 `peerDependencies` 由 Pi 宿主提供。
+- 校验：
+  - `node --experimental-strip-types --check index.ts`
+  - 校验 `package.json` 为合法 JSON；无测试与构建脚本。
+- 注意：
+  - 入口保持在包根目录 `index.ts`。不要移回 `extensions/index.ts` 或改名，否则 Pi 在本地包启动列表/配置界面会错误显示为 `extensions` 或 `index.ts`，无法正确显示扩展名 `pi-token-speed`。
+  - 状态栏 key 为 `token-speed`；颜色模式从 `ctx.ui.theme.getColorMode()` 获取。

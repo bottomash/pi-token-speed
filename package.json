@@ -20,13 +20,13 @@
     "url": "https://github.com/bottomash/token-speed/issues"
   },
   "files": [
-    "extensions",
+    "index.ts",
     "README.md",
     "LICENSE"
   ],
   "pi": {
     "extensions": [
-      "./extensions/index.ts"
+      "./index.ts"
     ]
   },
   "peerDependencies": {
